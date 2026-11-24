@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <!-- Tela de bloqueio -->
+  <div id="lock" class="lock">
+    <form id="lock-form" class="lock-box">
+      <div class="lock-icon">🔒</div>
+      <h2 id="lock-title">Digite sua senha</h2>
+      <input type="password" id="lock-pass" placeholder="Senha" autocomplete="current-password" required>
+      <input type="password" id="lock-pass2" placeholder="Confirme a senha" autocomplete="new-password" hidden>
+      <p id="lock-msg" class="muted small"></p>
+      <button class="btn-primary wide">Entrar</button>
+    </form>
+  </div>
+
+  <header class="top">
+    <div>
+      <p class="eyebrow" id="date"></p>
+      <h1><span id="greeting">Olá</span>, bem-vindo</h1>
+    </div>
+    <div class="top-right">
+      <div class="clock" id="clock">--:--</div>
+      <span id="status" class="pill">pronto</span>
+    </div>
+  </header>
+
+  <main class="bento">
+
+    <!-- Calendário -->
+    <section class="card c-cal">
+      <div class="card-head">
+        <h2><span class="ico ico-cal">📅</span>Próximos eventos</h2>
+        <button id="cal-connect" class="btn-ghost">Conectar Google</button>
+      </div>
+      <ul id="cal-events" class="list events"></ul>
+      <p class="muted small" id="cal-redirect"></p>
+    </section>
+
+    <!-- Favoritos -->
+    <section class="card c-fav">
+      <div class="card-head">
+        <h2><span class="ico ico-star">★</span>Favoritos</h2>
+      </div>
+      <form id="fav-form" class="stack">
+        <input id="fav-title" placeholder="Nome do atalho" required>
+        <input id="fav-url" type="url" placeholder="https://..." required>
+        <button class="btn-primary">Adicionar</button>
+      </form>
+      <div id="fav-list" class="favs"></div>
+    </section>
+
+    <!-- Tarefas -->
+    <section class="card c-tasks">
+      <div class="card-head">
+        <h2><span class="ico ico-check">✓</span>Tarefas</h2>
+        <span class="count" id="task-count">0</span>
+      </div>
+      <form id="task-form" class="row">
+        <input id="task-text" placeholder="Nova tarefa..." required>
+        <button class="btn-primary">+</button>
+      </form>
+      <ul id="task-list" class="list"></ul>
+    </section>
+
+    <!-- Ponto e horas -->
+    <section class="card c-hours">
+      <div class="card-head">
+        <h2><span class="ico ico-clock">⏱</span>Ponto de hoje</h2>
+        <span class="count" id="punch-status">—</span>
+      </div>
+
+      <div class="total">
+        <span id="punch-worked">0,00</span><span class="unit">h trabalhadas</span>
+      </div>
+
+      <div class="estimate">
+        <div>
+          <span class="muted small">Saída estimada</span>
+          <strong id="punch-exit">—</strong>
+        </div>
+        <p id="punch-hint" class="muted small"></p>
+      </div>
+
+      <form id="punch-form" class="stack">
+        <div class="row">
+          <input id="punch-time" type="time" required>
+          <button type="button" id="punch-in" class="btn-primary">Entrada</button>
+          <button type="button" id="punch-out" class="btn-ghost">Saída</button>
+        </div>
+      </form>
+
+      <ul id="punch-list" class="list small-list"></ul>
+
+      <details class="settings">
+        <summary>Jornada e almoço</summary>
+        <div class="row">
+          <label class="field">Jornada (min)
+            <input id="set-target" type="number" min="60" step="15">
+          </label>
+          <label class="field">Almoço (min)
+            <input id="set-lunch" type="number" min="0" step="5">
+          </label>
+        </div>
+      </details>
+    </section>
+
+    <!-- Notas -->
+    <section class="card c-notes">
+      <div class="card-head">
+        <h2><span class="ico ico-note">✎</span>Notas</h2>
+      </div>
+      <form id="note-form" class="stack">
+        <input type="hidden" id="note-id">
+        <input id="note-title" placeholder="Título" required>
+        <textarea id="note-body" rows="4" placeholder="Escreva algo..."></textarea>
+        <div class="row">
+          <button class="btn-primary">Salvar nota</button>
+          <button type="button" id="note-cancel" class="btn-ghost">Cancelar</button>
+        </div>
+      </form>
+      <div id="note-list" class="notes"></div>
+    </section>
+
+    <!-- Bloco compartilhado -->
+    <section class="card c-pad">
+      <div class="card-head">
+        <h2><span class="ico ico-pad">⧉</span>Área de transferência compartilhada</h2>
+        <span id="pad-meta" class="muted small">nunca atualizado</span>
+      </div>
+      <textarea id="pad-text" rows="6" placeholder="Escreva aqui. Ao clicar em Atualizar, este texto substitui o das outras máquinas conectadas."></textarea>
+      <div class="row">
+        <button id="pad-update" class="btn-primary">Atualizar nas máquinas</button>
+        <span id="pad-sync" class="muted small"></span>
+      </div>
+    </section>
+
+    <!-- Conexão e arquivos -->
+    <section class="card c-p2p">
+      <div class="card-head">
+        <h2><span class="ico ico-link">⇄</span>Conexão entre máquinas</h2>
+        <span id="p2p-dot" class="dot"></span>
+      </div>
+
+      <details class="how">
+        <summary>Como conectar as duas máquinas</summary>
+        <ol>
+          <li>Digite a mesma <strong>senha de pareamento</strong> nas duas máquinas.</li>
+          <li>Na máquina A, clique em <strong>Gerar código</strong> e copie o texto.</li>
+          <li>Leve esse texto para a máquina B (pode ser qualquer canal seguro, como um chat só seu) e cole em <strong>Código recebido</strong>. Clique em <strong>Responder</strong>.</li>
+          <li>Copie a resposta gerada na máquina B, leve para a A e cole em <strong>Código recebido</strong>, clicando em <strong>Responder</strong>.</li>
+          <li>Quando aparecer "Conectado", o bloco compartilhado, as notas, o ponto e os arquivos funcionam entre as duas.</li>
+        </ol>
+        <p class="muted small">O código não guarda senhas, só o necessário para as máquinas se encontrarem. Refaça o pareamento quando fechar o navegador.</p>
+      </details>
+
+      <div class="p2p-grid">
+        <div class="p2p-col">
+          <p class="step">1 · Pareamento</p>
+          <label class="field">Senha de pareamento (igual nas duas máquinas)
+            <input type="password" id="p2p-pass" autocomplete="off">
+          </label>
+          <div class="row">
+            <button id="p2p-host" class="btn-primary">Gerar código</button>
+            <button id="p2p-copy" class="btn-ghost">Copiar</button>
+          </div>
+          <textarea id="p2p-out" rows="3" readonly placeholder="Seu código aparece aqui"></textarea>
+          <textarea id="p2p-in" rows="3" placeholder="Cole o código recebido"></textarea>
+          <button id="p2p-apply" class="btn-ghost wide">Responder</button>
+          <p id="p2p-state" class="muted small">Desconectado</p>
+        </div>
+
+        <div class="p2p-col">
+          <p class="step">2 · Enviar</p>
+          <div id="drop-zone" class="drop">
+            <div class="drop-icon">⬆</div>
+            <p>Arraste arquivos aqui</p>
+            <div class="row">
+              <label class="btn-ghost file-btn">Escolher arquivos
+                <input type="file" id="file-input" multiple hidden>
+              </label>
+              <label class="btn-ghost file-btn">Enviar pasta (ZIP)
+                <input type="file" id="folder-input" webkitdirectory hidden>
+              </label>
+            </div>
+          </div>
+          <div id="progress-wrap" class="progress-wrap" hidden>
+            <div class="progress"><div id="progress-bar"></div></div>
+            <p id="send-progress" class="muted small"></p>
+          </div>
+
+          <p class="step">3 · Recebidos</p>
+          <ul id="received" class="list"></ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toasts" class="toasts"></div>
+
+  <script src="config.js"></script>
+  <script src="vault.js"></script>
+  <script src="lock.js"></script>
+  <script src="storage.js"></script>
+  <script src="zip.js"></script>
+  <script src="p2p.js"></script>
+  <script src="calendar.js"></script>
+  <script src="hours.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

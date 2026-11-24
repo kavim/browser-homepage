@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "P2P Dashboard",
+  "version": "0.1.0",
+  "description": "Dashboard com calendário, tarefas, horas, notas, favoritos e transferência de arquivos P2P.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": ["storage", "identity"],
+  "host_permissions": ["https://www.googleapis.com/*"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "p2p-dashboard@meu-dashboard.local",
+      "strict_min_version": "128.0"
+    }
+  }
+}
