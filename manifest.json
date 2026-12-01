@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "P2P Dashboard",
+  "name": "Browser Homepage",
   "version": "0.1.0",
   "description": "Dashboard com calendário, tarefas, horas, notas, favoritos e transferência de arquivos P2P.",
   "chrome_url_overrides": {
